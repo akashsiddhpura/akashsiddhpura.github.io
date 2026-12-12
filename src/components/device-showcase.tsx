@@ -6,11 +6,17 @@ import Image from "next/image"
 import { projects } from "@/data/projects"
 import { cn } from "@/lib/utils"
 
-const showcase = projects.map((project) => ({
-  name: project.name,
-  image: project.heroImage,
-  industry: project.industry.split("/")[0].trim(),
-}))
+// Order the hero carousel independently of the projects list.
+const showcaseOrder = ["quoodo", "alpha-tribe", "sulok", "vignanam"]
+
+const showcase = showcaseOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project))
+  .map((project) => ({
+    name: project.name,
+    image: project.deviceImage,
+    industry: project.industry.split("/")[0].trim(),
+  }))
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -62,12 +68,10 @@ export function DeviceShowcase() {
       </div>
 
       <div className="relative">
-        <div className="relative aspect-[9/19] overflow-hidden rounded-[2.35rem] border border-border-glass bg-background shadow-[0_24px_60px_rgba(16,21,28,0.14)]">
-          <div className="absolute inset-[5px] overflow-hidden rounded-[2rem] bg-surface">
-            <div className="absolute inset-x-0 top-0 z-20 flex h-7 justify-center">
-              <div className="mt-2 h-[18px] w-[30%] rounded-full bg-black/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]" />
-            </div>
-
+        <div className="relative overflow-hidden rounded-[2.35rem] border border-border-glass bg-background p-[5px] shadow-[0_24px_60px_rgba(16,21,28,0.14)]">
+          {/* Matches the 9:19.5 ratio of the source screenshots so their own
+              status bars and tab bars are never cropped. */}
+          <div className="relative aspect-[923/2000] overflow-hidden rounded-[2rem] bg-surface">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -87,6 +91,16 @@ export function DeviceShowcase() {
                 />
               </motion.div>
             </AnimatePresence>
+
+            {/* Dynamic Island. iOS screenshots never capture it, so it is drawn
+                into the empty centre of the status bar: true 126:37.33 ratio,
+                32% of screen width, centred on the status bar row (~3.3% down)
+                so it clears the clock on the left and the battery on the right. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 z-20 w-[32%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black"
+              style={{ top: "3.3%", aspectRatio: "126 / 37.33" }}
+            />
           </div>
         </div>
       </div>

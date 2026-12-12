@@ -7,6 +7,7 @@ export type ProjectData = {
   platform: string
   status: string
   heroImage: string
+  deviceImage: string
   shortDescription: string
   highlights: string[]
   tech: string[]
@@ -34,7 +35,8 @@ export const projects: ProjectData[] = [
     duration: "2 Years",
     platform: "Android, iOS (Flutter), Web (Next.js - In Progress)",
     status: "Production",
-    heroImage: "/images/blog-2.jpg",
+    heroImage: "/img/portfolio/sulok/cover.webp",
+    deviceImage: "/img/portfolio/sulok/hero.webp",
     shortDescription:
       "A community platform combining social feeds, memberships, events, and payments into one production-ready mobile product.",
     highlights: [
@@ -155,6 +157,7 @@ export const projects: ProjectData[] = [
     platform: "Android & iOS",
     status: "Production",
     heroImage: "/img/portfolio/alpha-tribe/1.png",
+    deviceImage: "/img/portfolio/alpha-tribe/hero.webp",
     shortDescription:
       "A FinTech intelligence app delivering real-time corporate announcements, watchlists, and AI-assisted market insights.",
     highlights: [
@@ -265,6 +268,7 @@ export const projects: ProjectData[] = [
     platform: "Android & iOS",
     status: "Production",
     heroImage: "/img/portfolio/vignanam/1.jpg",
+    deviceImage: "/img/portfolio/vignanam/hero.webp",
     shortDescription:
       "A multilingual spiritual and educational platform built for large content libraries, offline access, and smooth media experiences.",
     highlights: [
@@ -376,6 +380,7 @@ export const projects: ProjectData[] = [
     platform: "Android & iOS",
     status: "Production",
     heroImage: "/img/portfolio/quoodo/1.png",
+    deviceImage: "/img/portfolio/quoodo/hero.jpg",
     shortDescription:
       "A UAE grocery and FMCG marketplace for wholesale buyers and retail shoppers—covering catalog discovery, bulk ordering, scheduled delivery, and secure checkout.",
     highlights: [
