@@ -40,7 +40,7 @@ export function About() {
             <div className="sticky top-28 overflow-hidden rounded-[28px] border border-border-subtle bg-surface">
               <div className="relative aspect-[4/5] w-full">
                 <Image
-                  src="/images/my-avatar.png"
+                  src="/images/my-avatar.webp"
                   alt="Aakash Siddhpura - Software Engineer"
                   fill
                   className="object-cover"
